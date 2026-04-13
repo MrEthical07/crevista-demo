@@ -1,0 +1,90 @@
+
+
+/:Login page for stores. Dropdown to select store and input field to fill pass and continue CTA.
+/store/[storeId]/dashboard: a quick overview of all reports.
+/store/[storeId]/manageOrders: page to manage all the ongoing orders. Click on order to get popup details of the order with CTA.
+/store/[storeId]/managemenu: to enable/disable menu item or add quanitity or change quanitity or add/remove a food item or to update a food item
+/store/[storeId]/analytics: Detailed sales and customer analytics.
+
+Data required for each page:
+
+1] Login: 
+    type Store = {
+        value: string;
+        label: string;
+    }; --> array of all stores
+
+2] Dashboard: //TBD
+    type OrderData = {
+        timeStamp: Date; --> new Date ("2025-02-14T10:00:00")
+        completed: number;
+        failed: number;
+    } --> of todays all orders
+    type Order = {
+        orderId: string;
+        timestamp: string;
+        totalAmount: number;
+        orderStatus: string;
+    } --> of all orders as per selected time
+
+3] Analytics: //TBD
+    type OrderData = {
+        timeStamp: Date; --> new Date ("2025-02-14T10:00:00")
+        completed: number;
+        failed: number;
+    } --> of todays all orders
+
+    type Order = {
+        orderId: number;
+        orderTime: string;
+        orderStatus: string;
+        totalAmount: number;
+        pickupCode: string;
+        userMobile: string;
+        orderItems: {
+            image: string;
+            name: string;
+            quantity: number;
+        }[];
+        additionalNotes: string;
+    }; --> of all orders as per selected time
+
+4] Manage Menu: 
+    type MenuItem = {
+        itemId: number;
+        name: string;
+        price: number;
+        calories: number | null;
+        image: string;
+        description: string;
+        category: string;
+        storeId: number;
+        quantity: number;
+        ingredients: string;
+        availability: boolean;
+    }; --> array of all menu items of that store
+
+    type Store = {
+        storeId: number;
+        storeName: string;
+        status: string;
+    } --> details of that store. single object
+
+    POST calls: add new item, edit item , update store status
+
+5] Manage Orders:
+    type Order = {
+        orderId: number;
+        orderTime: string;
+        orderStatus: string;
+        totalAmount: number;
+        pickupCode: string;
+        userMobile: string;
+        orderItems: { image: string; name: string; quantity: number }[];
+        additionalNotes: string;
+    }; --> All orders of the same day. reduce completed orders with latest 30 orders only. --> DONE --> Add auto delete  if more than 30 
+    POST: update order. while adding accept just make update call with updated values --> DONE
+    WS: to subscribe to receive new orders and append the order to the current orders array and then trigger popup. --> DONE
+
+
+TODO: all other pages except manageOrders

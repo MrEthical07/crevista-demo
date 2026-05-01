@@ -16,8 +16,8 @@ const config = {
 		adapter: adapter()
 	},
 	compilerOptions: {
-		runes: true, // Enable runes mode,
-	  }
+		runes: true // Enable runes mode,
+	}
 };
 
 export default config;

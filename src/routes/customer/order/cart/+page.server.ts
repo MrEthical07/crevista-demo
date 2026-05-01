@@ -1,5 +1,5 @@
 ﻿import type { PageServerLoad, Actions } from './$types';
-import { getCart, getStores } from '$lib/demo/store';
+import { getCart, getCartNotes, getStores } from '$lib/demo/store';
 import { error, redirect } from '@sveltejs/kit';
 type CartItem = {
     name: string;
@@ -27,11 +27,13 @@ export const load: PageServerLoad = async ({ locals }) => {
     try {
        const stores: Store[] = getStores();
        const cartItems: CartItem[] = getCart(sessionId);
+       const cartNotes = getCartNotes(sessionId);
        const user: user = locals.user || null;
        return { 
            stores: stores,
            cart: cartItems,
-           user: user
+           user: user,
+           cartNotes
        }
    } catch (err) {
        console.log(err);

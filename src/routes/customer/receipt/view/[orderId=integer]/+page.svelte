@@ -61,7 +61,6 @@
     </div>
     <div class="min-h-screen flex items-center justify-center p-4 bg-muted/30">
         <div class="w-full max-w-105 bg-white rounded-2xl shadow-lg p-5 space-y-5">
-            <!-- STATUS -->
             <div class="flex justify-center">
             {#if receipt.payStatus.toLowerCase() === "completed"}
                 <div class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-medium">
@@ -78,13 +77,11 @@
             {/if}
             </div>
 
-            <!-- TITLE -->
             <div class="text-center">
                 <h2 class="text-2xl font-semibold">Receipt</h2>
                 <p class="text-xs text-muted-foreground">#{receipt.receiptId}</p>
             </div>
 
-            <!-- ORDER INFO -->
             <div class="space-y-2">
                 <div class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded">
                     ORDER DETAILS
@@ -119,7 +116,6 @@
                 </div>
             </div>
 
-            <!-- ITEMS -->
             <div class="space-y-3">
                 <div class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded">
                     ORDER ITEMS
@@ -160,7 +156,6 @@
                 </div>
             </div>
 
-            <!-- PAYMENT -->
             <div class="space-y-2">
             <div class="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded">
                 PAYMENT SUMMARY
@@ -192,7 +187,6 @@
                 </div>
             </div>
 
-            <!-- CTA -->
             <a
             href={`/customer/order/view/${receipt.orderId}`}
             class="block w-full text-center bg-primary text-white py-2 rounded-lg font-medium"

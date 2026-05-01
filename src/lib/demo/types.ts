@@ -125,6 +125,7 @@ export interface DemoState {
 	sessions: DemoSession[];
 	otps: Record<string, DemoOtpRecord>;
 	carts: Record<string, DemoCartItem[]>;
+	cartNotes: Record<string, string>;
 	orders: DemoOrder[];
 	receipts: DemoReceipt[];
 	messageLog: DemoMessageLog[];

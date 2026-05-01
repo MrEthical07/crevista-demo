@@ -167,6 +167,20 @@
     );
 
     let cartItems = $state<CartItem[]>([]);
+
+    $effect(() => {
+        cartItems = data.cart ?? [];
+    });
+
+    $effect(() => {
+        if (!cartItems.length || !stores.length) {
+            return;
+        }
+        const cartStore = stores.find((store) => store.storeId === cartItems[0].storeId);
+        if (cartStore && selectedStoreName !== cartStore.storeName) {
+            selectedStoreName = cartStore.storeName;
+        }
+    });
     function selectStore() {
         if(cartItems.length > 0 && selectedStore.storeId !== cartItems[0].storeId) {
             toast.warning('Changing branch clears current cart items.');
@@ -324,13 +338,11 @@
             {/each}
         </div>
 
-        <!-- GRID -->
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-2 pt-0">
 
             {#each menu as item (item.itemId)}
             <div class="bg-white rounded-xl border overflow-hidden flex flex-col p-1 sm:p-3">
 
-                <!-- IMAGE (FIXED SIZE, NO BS) -->
                 <div class="w-full aspect-4/3 overflow-hidden">
                 <img
                     src={item.image}
@@ -339,23 +351,18 @@
                 />
                 </div>
 
-                <!-- CONTENT -->
                 <div class="py-3 px-2 pb-0 flex flex-col gap-2 flex-1">
 
-                    <!-- TITLE -->
                     <div class="text-xl font-medium text-gray-800 line-clamp-1">
                         {item.name}
                     </div>
 
-                    <!-- BOTTOM ROW -->
                     <div class="flex items-center justify-center sm:justify-between mt-auto flex-wrap gap-2">
 
-                        <!-- PRICE -->
                         <div class="text-lg font-semibold text-primary">
                         ₹ {item.price}
                         </div>
 
-                        <!-- ACTION -->
                         {#if cartItems.find(cart => cart.itemId === item.itemId)}
 
                         <div class="flex items-center border rounded-lg overflow-hidden min-w-20">
@@ -397,7 +404,6 @@
             {/each}
         </div>
 
-        <!-- EMPTY STATES -->
         <div class="text-center text-sm text-gray-500 p-4">
             {#if menu.length === 0 && selectedCategory !== "all" && searchQuery.length === 0}
             No items found for "{selectedCategory}"
@@ -425,7 +431,6 @@
             {#if drawerItem}
             <div class="flex flex-col md:flex-row">
 
-                <!-- IMAGE -->
                 <div class="md:w-1/2 w-full">
                     <img
                         src={drawerItem.image}
@@ -434,10 +439,8 @@
                     />
                 </div>
 
-                <!-- CONTENT -->
                 <div class="md:w-1/2 w-full p-5 flex flex-col justify-between">
 
-                <!-- TOP INFO -->
                     <div class="space-y-4">
                         <div>
                         <h2 class="text-2xl font-semibold">
@@ -467,13 +470,11 @@
                         </div>
                     </div>
 
-                    <!-- ACTIONS -->
                     <div class="mt-5">
                         {#if currentStoreStatus.toLowerCase() === "open"}
 
                         {#if cartItems.find(cart => cart.itemId === drawerItem.itemId)}
                             <div class="flex items-center gap-3">
-                                <!-- QUANTITY CONTROL -->
                                 <div class="flex items-center border rounded-lg overflow-hidden min-w-20">
                                     <Button
                                         class="px-3 py-1 text-lg border-none"

@@ -58,6 +58,10 @@ const sanitizeState = (state: DemoState): DemoState => {
 	if (state.version !== DEMO_STATE_VERSION) {
 		return createSeedState();
 	}
+	const safeState = state as DemoState & { cartNotes?: Record<string, string> };
+	if (!safeState.cartNotes) {
+		return { ...state, cartNotes: {} };
+	}
 	return state;
 };
 
@@ -614,16 +618,46 @@ export const getCart = (sessionId: string): DemoCartItem[] => {
 	return state.carts[sessionId] ? clone(state.carts[sessionId]) : [];
 };
 
+export const getCartNotes = (sessionId: string): string => {
+	const state = readState();
+	return state.cartNotes?.[sessionId] ?? '';
+};
+
+export const setCartNotes = (sessionId: string, notes: string): string => {
+	return updateState((state) => {
+		if (!state.cartNotes) {
+			state.cartNotes = {};
+		}
+		const trimmed = notes.trim();
+		if (!trimmed) {
+			delete state.cartNotes[sessionId];
+			return '';
+		}
+		state.cartNotes[sessionId] = trimmed;
+		return state.cartNotes[sessionId];
+	}, 'CART_UPDATED', { sessionId, notesUpdated: true });
+};
+
 export const setCart = (sessionId: string, cart: DemoCartItem[]): DemoCartItem[] => {
 	return updateState((state) => {
-		state.carts[sessionId] = cart.filter((item) => item.cartValue > 0);
-		return state.carts[sessionId];
+		const nextCart = cart.filter((item) => item.cartValue > 0);
+		state.carts[sessionId] = nextCart;
+		if (!state.cartNotes) {
+			state.cartNotes = {};
+		}
+		if (!nextCart.length) {
+			delete state.cartNotes[sessionId];
+		}
+		return nextCart;
 	}, 'CART_UPDATED', { sessionId });
 };
 
 export const clearCart = (sessionId: string): void => {
 	updateState((state) => {
 		delete state.carts[sessionId];
+		if (state.cartNotes) {
+			delete state.cartNotes[sessionId];
+		}
 	}, 'CART_UPDATED', { sessionId, cleared: true });
 };
 
@@ -666,6 +700,9 @@ export const placeOrderFromCart = (
 		const createdAt = new Date().toISOString();
 		const orderId = state.nextOrderId;
 		state.nextOrderId += 1;
+		const storedNotes = state.cartNotes?.[sessionId] ?? '';
+		const noteText = options?.notes?.trim() ?? '';
+		const orderNotes = noteText.length ? noteText : storedNotes;
 		const order: DemoOrder = {
 			orderId,
 			status: 'placed',
@@ -677,7 +714,7 @@ export const placeOrderFromCart = (
 			payStatus: 'pending',
 			createdAt,
 			pickupCode: Number(randomDigits(6)),
-			notes: options?.notes?.trim() ?? '',
+			notes: orderNotes,
 			storeId: cart[0].storeId,
 			totalAmount,
 			items: cart.map((item) => ({
@@ -691,6 +728,9 @@ export const placeOrderFromCart = (
 		state.orders.unshift(order);
 		createReceipt(state, order, options?.origin);
 		delete state.carts[sessionId];
+		if (state.cartNotes) {
+			delete state.cartNotes[sessionId];
+		}
 		return { ok: true, message: 'Order placed successfully.', orderId };
 	}, 'NEW_ORDER', { sessionId });
 

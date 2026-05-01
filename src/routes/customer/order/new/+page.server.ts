@@ -1,5 +1,5 @@
 ﻿import type { PageServerLoad, Actions } from './$types';
-import { getAllAvailableMenu, getStores } from '$lib/demo/store';
+import { getAllAvailableMenu, getCart, getStores } from '$lib/demo/store';
 import { error, redirect } from '@sveltejs/kit';
 type MenuItem = {
     name: string;
@@ -30,11 +30,13 @@ type Store = {
     try{
         const stores: Store[] = getStores();
         const menu: MenuItem[] = getAllAvailableMenu();
+        const cartItems = getCart(sessionId);
         const user = locals.user;
         return { 
             stores: stores,
             completeMenu: menu,
-            user
+            user,
+            cart: cartItems
         };
     }catch(err){
         console.log(err);

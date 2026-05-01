@@ -89,7 +89,6 @@
     <div class="min-h-screen flex items-center justify-center p-4 bg-muted/30">
         <div class="w-full max-w-105 bg-white rounded-2xl shadow-lg p-5 space-y-5">
 
-            <!-- STATUS -->
             <div class="flex justify-center">
             {#if order.status.toLowerCase() === "completed"}
                 <div class="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-sm font-medium">
@@ -102,12 +101,10 @@
             {/if}
             </div>
 
-            <!-- TITLE -->
             <div>
                 <h2 class="text-xl font-semibold w-full text-center">Order Details</h2>
             </div>
 
-            <!-- ORDER INFO GRID -->
             <div class="grid grid-cols-2 gap-y-2 text-sm px-2">
                 <div>
                     <div class="text-gray-500">Order Id</div>
@@ -135,7 +132,6 @@
                 </div>
             </div>
 
-            <!-- ITEMS -->
             <div class="border rounded-lg p-3 space-y-3">
 
                 {#each order.items as item}
@@ -157,7 +153,6 @@
                     </div>
                 {/each}
 
-                <!-- AMOUNTS -->
                 <div class="border-t pt-2 space-y-1 text-sm">
 
                     <div class="flex justify-between">
@@ -184,7 +179,6 @@
 
             </div>
 
-            <!-- PAYMENT -->
             <div class="space-y-1 text-sm px-2">
 
                 <div class="flex justify-between">
@@ -223,7 +217,6 @@
                 </div>
             </div>
 
-            <!-- CTA -->
             <div class="flex gap-3">
 
             <button

@@ -6,7 +6,7 @@
 
 <main class="w-full h-full bg-background flex flex-col items-center gap-10 pt-4">
     <div class="text-content">
-        <div class="heading lg:text-[90px] text-[50px] text-primary w-full text-center md:text-[70px] sm:text-[50px]">
+        <div class="heading lg:text-22.5 text-[50px] text-primary w-full text-center md:text-[70px] sm:text-[50px]">
             {#if page.status === 404}
                 Oops! This page got lost.
             {:else if page.error?.code === 403}

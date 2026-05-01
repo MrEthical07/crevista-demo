@@ -75,7 +75,7 @@
 </script>
 
 
-<main class="relative p-1">
+<main class="relative p-1 bg-primary/5">
     <div class="topbar flex flex-row justify-between w-full align-centers">
         <Sidebar color="var(--primary); top:7px" pageTitle="Receipts"/>
         <div class="page-title">Transaction History</div>

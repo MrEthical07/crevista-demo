@@ -76,7 +76,7 @@
     <div class="wrapper">
         <section class="panel">
             <h2 class="text-lg">Branch Profile</h2>
-            <Separator class="my-2 h-[2px] bg-primary" />
+            <Separator class="my-2 h-0.5 bg-primary" />
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
                 <div>
                     <div class="label">Branch Name</div>
@@ -99,7 +99,7 @@
 
         <section class="panel">
             <h2 class="text-lg">Branch Controls</h2>
-            <Separator class="my-2 h-[2px] bg-primary" />
+            <Separator class="my-2 h-0.5 bg-primary" />
             <div class="flex flex-wrap gap-2">
                 <Button onclick={() => setStatus('open')}>Mark Open</Button>
                 <Button variant="secondary" onclick={() => setStatus('closed')}>Mark Closed</Button>

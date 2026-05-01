@@ -183,14 +183,14 @@
     </header>
 
     <div class="store-status-sec">
-        <div class="store-status flex flex-col mt-[-10px] items-left justify-between w-full gap-2 px-5 py-3 bg-sidebar-accent rounded-lg heading {storeDetails.status.toLowerCase() === 'open' ? 'text-primary' : 'text-destructive'}">
+        <div class="store-status flex flex-col -mt-2.5 items-left justify-between w-full gap-2 px-5 py-3 bg-sidebar-accent rounded-lg heading {storeDetails.status.toLowerCase() === 'open' ? 'text-primary' : 'text-destructive'}">
             <span>
                 Store Status: {storeDetails.status.toLowerCase()}
             </span>
-            <span class="text-[20px] mt-[-10px] mb-[5px] text-muted-foreground">{storeDetails.status.toLowerCase() === 'open' ? 'Accepting Orders.' : 'Not Accepting Orders.'}</span>
+            <span class="text-[20px] -mt-2.5 mb-1.25 text-muted-foreground">{storeDetails.status.toLowerCase() === 'open' ? 'Accepting Orders.' : 'Not Accepting Orders.'}</span>
             <AlertDialog.Root>
                 <AlertDialog.Trigger
-                    class={`text-lg border rounded-md py-1 px-2 w-[200px] ${storeDetails.status.toLowerCase() === 'open' ? 'text-destructive border-destructive' : 'text-primary border-primary'}`}
+                    class={`text-lg border rounded-md py-1 px-2 w-50 ${storeDetails.status.toLowerCase() === 'open' ? 'text-destructive border-destructive' : 'text-primary border-primary'}`}
                 >{storeDetails.status.toLowerCase() === 'open' ? 'Close Store' : 'Open Store'}</AlertDialog.Trigger>
                 <AlertDialog.Content>
                   <AlertDialog.Header>
@@ -229,7 +229,6 @@
                         </div> 
                     </div>
                     <div class="stat-value">
-                        <!-- {orderCount} -->
                          {completeMenu.length}
                     </div>
                 </div>
@@ -246,7 +245,6 @@
                         </div> 
                     </div>
                     <div class="stat-value">
-                        <!-- {orderCount} -->
                          {completeMenu.filter((item) => item.availability === true).length}
                     </div>
                 </div>
@@ -261,7 +259,6 @@
                         </div> 
                     </div>
                     <div class="stat-value">
-                        <!-- {orderCount} -->
                          {completeMenu.filter((item) => item.availability === false).length}
                     </div>
                 </div>
@@ -271,14 +268,13 @@
                             Out Of Stock Items
                         </div>
                         <div class="svg">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-[50px] w-[50px] fill-destructive" enable-background="new 0 0 48 48" viewBox="0 0 48 48" id="out-stock">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12.5 w-12.5 fill-destructive" enable-background="new 0 0 48 48" viewBox="0 0 48 48" id="out-stock">
                                 <path d="M27.707 6.29289C28.0975 6.68342 28.0975 7.31658 27.707 7.70711L25.4143 9.99976 27.7071 12.2925C28.0976 12.683 28.0976 13.3162 27.7071 13.7067 27.3166 14.0973 26.6834 14.0973 26.2929 13.7067L24.0001 11.414 21.7074 13.7067C21.3168 14.0973 20.6837 14.0973 20.2931 13.7067 19.9026 13.3162 19.9026 12.683 20.2931 12.2925L22.5859 9.99976 20.2933 7.70711C19.9027 7.31658 19.9027 6.68342 20.2933 6.29289 20.6838 5.90237 21.317 5.90237 21.7075 6.29289L24.0001 8.58554 26.2928 6.29289C26.6833 5.90237 27.3165 5.90237 27.707 6.29289zM19.1975 32.7281C20.5767 33.1878 22.0855 32.7454 23 31.6401L23 42.0231 11 37.5V29.9956L19.1975 32.7281z"></path>
                                 <path fill-rule="evenodd" d="M37 37.5L25 42.0231V31.6401C25.9145 32.7454 27.4234 33.1878 28.8025 32.7281L37 29.9956V37.5zM33.3162 35.4487C33.8402 35.274 34.1233 34.7077 33.9487 34.1838 33.774 33.6598 33.2077 33.3767 32.6838 33.5513L28.1838 35.0513C27.6598 35.226 27.3767 35.7923 27.5513 36.3162 27.726 36.8402 28.2923 37.1233 28.8162 36.9487L33.3162 35.4487zM24.3271 15.055C24.1152 14.9817 23.8848 14.9817 23.6729 15.055L10.6748 19.5544 10.6525 19.5623C10.4711 19.6295 10.3204 19.7441 10.2096 19.8872L6.21914 24.8753C6.01489 25.1306 5.94836 25.4697 6.04096 25.7832 6.13356 26.0968 6.3736 26.3453 6.68378 26.4487L20.1838 30.9487C20.6036 31.0886 21.0655 30.936 21.3192 30.5735L24 26.7438 26.6808 30.5735C26.9346 30.936 27.3964 31.0886 27.8162 30.9487L41.3162 26.4487C41.6264 26.3453 41.8665 26.0968 41.9591 25.7832 42.0517 25.4697 41.9851 25.1306 41.7809 24.8753L37.7904 19.8872C37.6803 19.7449 37.5306 19.6307 37.3505 19.5634 37.3421 19.5603 37.3336 19.5572 37.3251 19.5543L24.3271 15.055zM24 23.9418L33.9429 20.5 24 17.0582 14.0571 20.5 24 23.9418z" clip-rule="evenodd"></path>
                               </svg>
                         </div> 
                     </div>
                     <div class="stat-value text-red-500"> 
-                        <!-- {make it red if it is greater than 0. make it green if its 0} -->
                         {completeMenu.filter((item) => item.availability === false).length}
                     </div>
                 </div>
@@ -303,15 +299,15 @@
                         bind:value={searchQuery}
                     />
                 </div>
-                <Button variant="default" class="w-full md:w-[150px] h-[40px] flex flex-row justify-center items-center text-lg" onclick={() => {addItemDialogOpen = true}}>Add Item</Button> 
+                <Button variant="default" class="w-full md:w-37.5 h-10 flex flex-row justify-center items-center text-lg" onclick={() => {addItemDialogOpen = true}}>Add Item</Button> 
             </div>  
             <div class="filter-tab-list">
-                <Tabs.Root value={selectedCategory} class="w-[100%] ">
+                <Tabs.Root value={selectedCategory} class="w-full ">
                     <Tabs.List class="w-full flex flex-row justify-between gap-2 flex-wrap items-left h-full">
                         {#each categories as category (category.value)}
-                            <Tabs.Trigger class="border w-[140px] shadow max-w-[200px]" value={category.value} onclick={() => { selectedCategory = category.value }}>{category.name}</Tabs.Trigger>
+                            <Tabs.Trigger class="border w-35 shadow max-w-50" value={category.value} onclick={() => { selectedCategory = category.value }}>{category.name}</Tabs.Trigger>
                         {/each}
-                        <Tabs.Trigger class="border w-[140px] shadow max-w-[200px] text-destructive border-destructive data-[state=active]:bg-destructive data-[state=active]:border-destructive"  value="Out Of Stock" onclick={() => { selectedCategory = 'Out Of Stock' }}>Out Of Stock</Tabs.Trigger>
+                        <Tabs.Trigger class="border w-35 shadow max-w-50 text-destructive border-destructive data-[state=active]:bg-destructive data-[state=active]:border-destructive"  value="Out Of Stock" onclick={() => { selectedCategory = 'Out Of Stock' }}>Out Of Stock</Tabs.Trigger>
                       </Tabs.List>
                     </Tabs.Root>
             </div>
@@ -320,7 +316,7 @@
                 <Card.Root class="w-full rounded-lg min-w-0 shadow-lg border hover:border-primary">
                     <Card.Content class="p-3">
                         <div class="flex items-center flex-row justify-between gap-2">
-                            <img src="{item.image}" class="item-img h-[175px] rounded-lg" alt="{item.name}">
+                            <img src="{item.image}" class="item-img h-43.75 rounded-lg" alt="{item.name}">
                             <div class="item-info flex flex-col ">
                                 <div class="item-info-detail name">{item.name}</div>
                                 <div class="item-info-detail category text-md text-muted-foreground">{item.category}</div>
@@ -344,7 +340,7 @@
 
           
     <Dialog.Root open={editDialogOpen}>
-        <Dialog.Content class="w-[100%] max-w-[500px] rounded-lg">
+        <Dialog.Content class="w-full max-w-125 rounded-lg">
           <Dialog.Header>
                         <Dialog.Title class="text-[22px] font-regular">Edit Item #{itemToEdit?.name}<br>Status: <span class={itemToEdit?.availability ? 'text-primary' : 'text-destructive'}>{itemToEdit?.availability ? 'Available' : 'Out of Stock'}</span> </Dialog.Title>
             <Dialog.Description>
@@ -395,7 +391,7 @@
 
 
       <Dialog.Root open={addItemDialogOpen}>
-        <Dialog.Content class="w-[100%] max-w-[500px] rounded-lg">
+        <Dialog.Content class="w-full max-w-125 rounded-lg">
           <Dialog.Header>
             <Dialog.Title class="text-[22px] font-regular">Add New Item</Dialog.Title>
             <Dialog.Description>

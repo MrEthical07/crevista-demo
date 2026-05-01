@@ -1,6 +1,6 @@
 ﻿import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
-import { getCart, getStores, placeOrderFromCart } from '$lib/demo/store';
+import { getCart, getCartNotes, getStores, placeOrderFromCart } from '$lib/demo/store';
 import { error, redirect } from '@sveltejs/kit';
 type CartItem = {
     name: string;
@@ -50,12 +50,14 @@ export const load: PageServerLoad = async ({ locals }) => {
    try {
     const stores: Store[] = getStores();
     const cartItems: CartItem[] = getCart(sessionId);
+    const cartNotes = getCartNotes(sessionId);
        if(!cartItems.length) throw redirect(302, '/customer/order/cart');
        const user: user = locals.user || null;
        return { 
            stores: stores,
            cart: cartItems,
-           user: user
+           user: user,
+           cartNotes
        }
    } catch(err: any) {
        if(err.status === 302) throw err;

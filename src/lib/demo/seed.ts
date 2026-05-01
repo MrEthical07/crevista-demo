@@ -425,6 +425,7 @@ export const createSeedState = (): DemoState => {
 		sessions: [],
 		otps: {},
 		carts: {},
+		cartNotes: {},
 		orders,
 		receipts,
 		messageLog: [],

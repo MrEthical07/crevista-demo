@@ -75,7 +75,7 @@
 </script>
 
 
-<main class="relative p-1">
+<main class="relative p-1 bg-primary/5">
     <div class="topbar flex flex-row justify-between w-full">
         <Sidebar color="var(--primary); top:7px" pageTitle="Past Orders"/>
         <div class="page-title">Order History</div>

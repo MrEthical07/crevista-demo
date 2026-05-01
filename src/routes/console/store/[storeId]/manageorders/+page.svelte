@@ -280,7 +280,7 @@
             <div class="order-table-heading">
                 Orders:
             </div>
-            <Tabs.Root value={selectedCategory} class="w-[100%]">
+            <Tabs.Root value={selectedCategory} class="w-full">
                         <Tabs.List class="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                                 {#each categories as category (category.value)}
                     <Tabs.Trigger class="border" value={category.value} onclick={() => { selectedCategory = category.value }}>{category.name}</Tabs.Trigger>
@@ -303,19 +303,19 @@
                 />
             </div>
             <div class="table overflow-x-auto">
-                <Table.Root class="bg-background rounded-lg" height="full">
+                <Table.Root class="bg-background rounded-lg">
                     <Table.Header>
                         <Table.Row>
-                        <Table.Head class="w-[90px]">Sr No</Table.Head>
-                        <Table.Head class="w-[90px] text-center">Order Id</Table.Head>
-                        <Table.Head class="w-[165px] text-center">Order Status</Table.Head>
-                        <Table.Head class="w-[185px] text-center">Order Items</Table.Head>
-                        <Table.Head class="w-[145px] text-center">No. of Items</Table.Head>
-                        <Table.Head class="w-[185px] text-center">Date and Time</Table.Head>
-                        <Table.Head class="w-[115px] text-center">Pickup Code</Table.Head>
-                        <Table.Head class="w-[185px] text-center">User Mobile</Table.Head>
+                        <Table.Head class="w-22.5">Sr No</Table.Head>
+                        <Table.Head class="w-22.5 text-center">Order Id</Table.Head>
+                        <Table.Head class="w-41.25 text-center">Order Status</Table.Head>
+                        <Table.Head class="w-46.25 text-center">Order Items</Table.Head>
+                        <Table.Head class="w-36.25 text-center">No. of Items</Table.Head>
+                        <Table.Head class="w-46.25 text-center">Date and Time</Table.Head>
+                        <Table.Head class="w-28.75 text-center">Pickup Code</Table.Head>
+                        <Table.Head class="w-46.25 text-center">User Mobile</Table.Head>
                         <Table.Head class="text-center">Amount</Table.Head>
-                        <Table.Head class="w-[125px] text-center">Manage</Table.Head>
+                        <Table.Head class="w-31.25 text-center">Manage</Table.Head>
                         </Table.Row>
                     </Table.Header>
                     <Table.Body>
@@ -325,30 +325,30 @@
                             <Table.Row>
                                 <Table.Cell class="font-medium">{i+1}</Table.Cell>
                                 <Table.Cell class="font-medium text-center">#{order.orderId}</Table.Cell>
-                                <Table.Cell class="w-[165px]">
+                                <Table.Cell class="w-41.25">
                                     {#if order.orderStatus.toLowerCase() == "completed"}
-                                    <Badge variant="outline" class="w-[165px] border-green-500">
+                                    <Badge variant="outline" class="w-41.25 border-green-500">
                                         <span class="w-full text-center border-green-500 text-green-500">Completed</span>
                                     </Badge>
                                     {:else if order.orderStatus.toLowerCase()  == "pending"}
-                                    <Badge variant="outline" class="w-[165px]">
+                                    <Badge variant="outline" class="w-41.25">
                                         <span class="w-full text-center">Order being prepared</span>
                                     </Badge>
                                     {:else if order.orderStatus.toLowerCase()  == "waiting"}
-                                    <Badge variant="outline" class="w-[165px] border-yellow-500">
+                                    <Badge variant="outline" class="w-41.25 border-yellow-500">
                                         <span class="w-full text-center text-yellow-500">Ready To Pick</span>
                                     </Badge>
                                     {:else if order.orderStatus.toLowerCase()  == "new"}
-                                    <Badge variant="outline" class="w-[165px] border-blue-500">
+                                    <Badge variant="outline" class="w-41.25 border-blue-500">
                                         <span class="w-full text-center text-blue-500">New Order</span>
                                     </Badge>
                                     {:else}
-                                    <Badge variant="outline" class="w-[165px] border-destructive">
+                                    <Badge variant="outline" class="w-41.25 border-destructive">
                                         <span class="w-full text-center text-destructive">Failed</span>
                                     </Badge>
                                     {/if}
                                 </Table.Cell>
-                                <Table.Cell class="w-[185px] font-medium text-center">
+                                <Table.Cell class="w-46.25 font-medium text-center">
                                     <span class="orderItemCol">
                                         {#each order.orderItems as item, itemIndex (`${item.name}-${itemIndex}`)}
                                             <span class="orderItemName">{item.name}</span> x <span>{item.quantity}</span><br>
@@ -356,17 +356,17 @@
                                     </span>
                                 </Table.Cell>
                                 <Table.Cell class="font-medium text-center">{order.orderItems.length}</Table.Cell>
-                                <Table.Cell class="w-[125px] text-center">{formatDate(order.orderTime)}</Table.Cell>
+                                <Table.Cell class="w-31.25 text-center">{formatDate(order.orderTime)}</Table.Cell>
                                 <Table.Cell class="font-medium text-center">{order.pickupCode}</Table.Cell>
                                 <Table.Cell class="font-medium text-center">{order.userMobile}</Table.Cell>
                                 <Table.Cell class="text-right">{order.totalAmount}</Table.Cell>
-                                <Table.Cell class="text-center w-[125px]">
+                                <Table.Cell class="text-center w-31.25">
                                     {#if order.orderStatus.toLowerCase()  == "new"}
-                                        <Button onclick={() => {newOrderToManage = {...order}, newOrderPanel === true ? newOrderPanel = false : newOrderPanel = true}} variant="ghost" class="w-[125px] flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
+                                        <Button onclick={() => {newOrderToManage = {...order}, newOrderPanel === true ? newOrderPanel = false : newOrderPanel = true}} variant="ghost" class="w-31.25 flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
                                         </Button>
                                     {:else}
-                                        <Button onclick={() => {orderToManage = {...order}, manageOrderPanel === true ? manageOrderPanel = false : manageOrderPanel = true}} variant="ghost" class="w-[125px] flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
+                                        <Button onclick={() => {orderToManage = {...order}, manageOrderPanel === true ? manageOrderPanel = false : manageOrderPanel = true}} variant="ghost" class="w-31.25 flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
                                         </Button>
                                     {/if}
@@ -378,26 +378,26 @@
                                 <Table.Row>
                                     <Table.Cell class="font-medium">{i+1}</Table.Cell>
                                     <Table.Cell class="font-medium text-center">#{order.orderId}</Table.Cell>
-                                    <Table.Cell class="w-[145px]">
+                                    <Table.Cell class="w-36.25">
                                         {#if order.orderStatus.toLowerCase()  == "completed"}
-                                        <Badge variant="outline" class="w-[145px] border-green-500">
+                                        <Badge variant="outline" class="w-36.25 border-green-500">
                                             <span class="w-full text-center border-green-500">Completed</span>
                                         </Badge>
                                         {:else if order.orderStatus.toLowerCase()  == "pending"}
-                                        <Badge variant="outline" class="w-[145px]">
+                                        <Badge variant="outline" class="w-36.25">
                                             <span class="w-full text-center">Order being prepared</span>
                                         </Badge>
                                         {:else if order.orderStatus.toLowerCase()  == "waiting"}
-                                        <Badge variant="outline" class="w-[145px] border-yellow-500">
+                                        <Badge variant="outline" class="w-36.25 border-yellow-500">
                                             <span class="w-full text-center text-yellow-500">Ready To Pick</span>
                                         </Badge>
                                         {:else}
-                                        <Badge variant="outline" class="w-[145px] border-destructive">
+                                        <Badge variant="outline" class="w-36.25 border-destructive">
                                             <span class="w-full text-center text-destructive">{order.orderStatus}</span>
                                         </Badge>
                                         {/if}
                                     </Table.Cell>
-                                    <Table.Cell class="w-[185px] font-medium text-center">
+                                    <Table.Cell class="w-46.25 font-medium text-center">
                                         <span class="orderItemCol">
                                             {#each order.orderItems as item, itemIndex (`${item.name}-${itemIndex}`)}
                                                 <span class="orderItemName">{item.name}</span> x <span>{item.quantity}</span><br>
@@ -405,12 +405,12 @@
                                         </span>
                                     </Table.Cell>
                                     <Table.Cell class="font-medium text-center">{order.orderItems.length}</Table.Cell>
-                                    <Table.Cell class="w-[125px] text-center">{formatDate(order.orderTime)}</Table.Cell>
+                                    <Table.Cell class="w-31.25 text-center">{formatDate(order.orderTime)}</Table.Cell>
                                     <Table.Cell class="font-medium text-center">{order.pickupCode}</Table.Cell>
                                     <Table.Cell class="font-medium text-center">{order.userMobile}</Table.Cell>
                                     <Table.Cell class="text-right">{order.totalAmount}</Table.Cell>
-                                    <Table.Cell class="text-center w-[125px]">
-                                        <Button variant="ghost" class="w-[125px] flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
+                                    <Table.Cell class="text-center w-31.25">
+                                        <Button variant="ghost" class="w-31.25 flex gap-0 flex-row"><span class="font-medium text-primary underline">Manage Now</span>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
                                         </Button>
                                     </Table.Cell>
@@ -434,7 +434,7 @@
 
     
     <Dialog.Root open={manageOrderPanel}>
-        <Dialog.Content class="w-[100%] max-w-[500px] rounded-lg">
+        <Dialog.Content class="w-full max-w-125 rounded-lg">
           <Dialog.Header>
             <Dialog.Title class="text-[22px]">Manage Order #{orderToManage.orderId}<br>Status: {orderToManage.orderStatus.toLowerCase()  === "waiting" ? "Ready For Pickup" : orderToManage.orderStatus }</Dialog.Title>
             <Dialog.Description>
@@ -483,7 +483,7 @@
                     </div>
                     {#each orderToManage.orderItems as item, itemIndex (`${item.name}-${itemIndex}`)}
                         <div class="order-item flex flex-row justify-start gap-2 items-center">
-                            <img src="{item.image}" class="item-img h-[30px] rounded-lg" alt="">
+                            <img src="{item.image}" class="item-img h-7.5 rounded-lg" alt="">
                             <div class="order-item-info flex flex-row justify-between w-full">
                                 <div class="order-item-name">
                                     {item.name}
@@ -535,7 +535,7 @@
 
       
     <Dialog.Root open={newOrderPanel}>
-        <Dialog.Content class="w-[100%] max-w-[500px] rounded-lg">
+        <Dialog.Content class="w-full max-w-125 rounded-lg">
           <Dialog.Header>
             <Dialog.Title class="text-[22px] ">Manage Order #{newOrderToManage.orderId}<br>Status: <span class="text-primary">New order</span> </Dialog.Title>
             <Dialog.Description>
@@ -584,7 +584,7 @@
                     </div>
                     {#each newOrderToManage.orderItems as item, itemIndex (`${item.name}-${itemIndex}`)}
                         <div class="order-item flex flex-row justify-start gap-2 items-center">
-                            <img src="{item.image}" class="item-img h-[30px] rounded-lg" alt="">
+                            <img src="{item.image}" class="item-img h-7.5 rounded-lg" alt="">
                             <div class="order-item-info flex flex-row justify-between w-full">
                                 <div class="order-item-name">
                                     {item.name}

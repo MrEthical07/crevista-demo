@@ -2,8 +2,9 @@
     import Sidebar from '$lib/components/customer/sidebar.svelte';
     import { Badge } from "$lib/components/ui/badge/index";
     import { Button, buttonVariants } from "$lib/components/ui/button";
-    import { createOrderShareLink } from '$lib/demo/store';
+    import { createOrderShareLink, subscribeDemoStateEvents } from '$lib/demo/store';
     import { toast } from 'svelte-sonner';
+    import { invalidateAll } from '$app/navigation';
 
     let { data } = $props();
     type Order = {
@@ -25,6 +26,21 @@
 
     let order: Order = $derived((data.order as Order) ?? ({} as Order));
 
+    $effect(() => {
+        const unsubscribe = subscribeDemoStateEvents((event) => {
+            if (event.type === 'ORDER_STATUS_UPDATED' && event.payload?.orderId === order.orderId) {
+                invalidateAll().then(() => {
+                    const status = event.payload?.status as string;
+                    if (status === 'READY') {
+                        toast.success('Order ready for pickup! Visit the store and tell the unique pickup code to receive your order.');
+                    } else {
+                        toast.info(`Order status updated to ${status}`);
+                    }
+                });
+            }
+        });
+        return unsubscribe;
+    });
     
     function formatDate(isoString: string): string {
         const date = new Date(isoString);

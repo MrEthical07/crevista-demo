@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { Badge } from '$lib/components/ui/badge';
 	import { buttonVariants } from '$lib/components/ui/button';
-	import { getSharedOrderDetail } from '$lib/demo/store';
+	import { getSharedOrderDetail, subscribeDemoStateEvents } from '$lib/demo/store';
+	import { toast } from 'svelte-sonner';
 
 	type SharedOrder = {
 		orderId: number;
@@ -53,6 +54,23 @@
 		order = result.order;
 		expiresAt = result.expiresAt ?? null;
 		loading = false;
+
+		const unsubscribe = subscribeDemoStateEvents((event) => {
+			if (event.type === 'ORDER_STATUS_UPDATED' && event.payload?.orderId === order?.orderId) {
+                // Manually refresh data by calling the getter again since it's client-side only
+                const refreshResult = getSharedOrderDetail(shareToken);
+                if (refreshResult.ok && refreshResult.order) {
+                    order = refreshResult.order;
+                    const status = event.payload?.status as string;
+                    if (status === 'READY') {
+                        toast.success('Order ready for pickup! Visit the store and tell the unique pickup code to receive your order.');
+                    } else {
+                        toast.info(`Order status updated to ${status}`);
+                    }
+                }
+			}
+		});
+		return unsubscribe;
 	});
 </script>
 

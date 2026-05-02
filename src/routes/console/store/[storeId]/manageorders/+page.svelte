@@ -162,18 +162,18 @@
 	let unsubscribeDemoEvents: (() => void) | null = null;
 
     onMount(() => {
-		stopSyntheticFeed = startSyntheticOrderFeed(storeId, 55000);
-		unsubscribeDemoEvents = subscribeDemoStateEvents((event) => {
-			if (event.type === 'NEW_ORDER' || event.type === 'ORDER_STATUS_UPDATED' || event.type === 'STATE_RESET') {
-				window.location.reload();
-			}
-			if (event.type === 'NEW_ORDER') {
-				toast.success('New order received in live demo sync.');
-			}
-		});
+        stopSyntheticFeed = startSyntheticOrderFeed(storeId, 55000);
+        unsubscribeDemoEvents = subscribeDemoStateEvents((event) => {
+            if (event.type === 'NEW_ORDER' || event.type === 'ORDER_STATUS_UPDATED' || event.type === 'STATE_RESET') {
+                if (event.type === 'NEW_ORDER') {
+                    toast.success('A new order has been placed in live demo sync.');
+                }
+                window.location.reload();
+            }
+        });
     });
 
-	onDestroy(() => {
+    onDestroy(() => {
 		stopSyntheticFeed?.();
 		unsubscribeDemoEvents?.();
 	});
